@@ -1,0 +1,2 @@
+package com.jvcodingsolutions.minichallenges.november_2025.hidden_discount_swipe.theme
+
