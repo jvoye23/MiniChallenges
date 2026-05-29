@@ -17,3 +17,12 @@ data object CloudPhotoBackupRoute: NavKey
 
 @Serializable
 data object GuidedFeatureTourRoute: NavKey
+
+@Serializable
+data object LongPressCompareListRoute : NavKey
+
+@Serializable
+data class LongPressCompareDetailRoute(
+    val productAId: Int,
+    val productBId: Int
+) : NavKey

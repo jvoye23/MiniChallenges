@@ -4,10 +4,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.jvcodingsolutions.minichallenges.navigation.NavigationRoot
-import com.jvcodingsolutions.minichallenges.november_2025.circular_stock_tracker.CircularStockTrackerScreen
-import com.jvcodingsolutions.minichallenges.november_2025.hidden_discount_swipe.HiddenDiscountSwipeScreenRoot
-import com.jvcodingsolutions.minichallenges.november_2025.sticky_add_banner.StickyAddBannerScreen
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import com.jvcodingsolutions.minichallenges.navigation.LongPressCompareDetailRoute
+import com.jvcodingsolutions.minichallenges.navigation.LongPressCompareListRoute
+import com.jvcodingsolutions.minichallenges.november_2025.long_press_compare.LongPressCompareDetailScreenRoot
+import com.jvcodingsolutions.minichallenges.november_2025.long_press_compare.LongPressCompareScreenRoot
+import com.jvcodingsolutions.minichallenges.november_2025.long_press_compare.productsToCompare
 import com.jvcodingsolutions.minichallenges.ui.theme.MiniChallengesTheme
 
 class MainActivity : ComponentActivity() {
@@ -16,8 +21,36 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MiniChallengesTheme {
+                val backStack = rememberNavBackStack(LongPressCompareListRoute)
+                NavDisplay(
+                    backStack = backStack,
+                    onBack = { backStack.removeLastOrNull() },
+                    entryProvider = entryProvider<NavKey> {
+                        entry<LongPressCompareListRoute> {
+                            LongPressCompareScreenRoot(
+                                navigateToCompareDetailScreen = { productAId, productBId ->
+                                    backStack.add(
+                                        LongPressCompareDetailRoute(
+                                            productAId = productAId,
+                                            productBId = productBId
+                                        )
+                                    )
+                                }
+                            )
+                        }
+                        entry<LongPressCompareDetailRoute> { route ->
+                            val productA = productsToCompare.first { it.id == route.productAId }
+                            val productB = productsToCompare.first { it.id == route.productBId }
+                            LongPressCompareDetailScreenRoot(
+                                productA = productA,
+                                productB = productB,
+                                onBackClick = { backStack.removeLastOrNull() }
+                            )
+                        }
+                    }
+                )
 
-                CircularStockTrackerScreen()
+                //CircularStockTrackerScreen()
                 //StickyAddBannerScreen()
                 //HiddenDiscountSwipeScreenRoot()
 
