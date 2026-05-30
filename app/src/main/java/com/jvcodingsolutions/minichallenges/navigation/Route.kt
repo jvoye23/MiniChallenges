@@ -19,6 +19,9 @@ data object CloudPhotoBackupRoute: NavKey
 data object GuidedFeatureTourRoute: NavKey
 
 @Serializable
+data object GlobalBlackFridayDealsRoute : NavKey
+
+@Serializable
 data object LongPressCompareListRoute : NavKey
 
 @Serializable
