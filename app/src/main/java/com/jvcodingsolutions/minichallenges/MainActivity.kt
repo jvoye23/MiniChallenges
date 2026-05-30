@@ -8,8 +8,10 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.jvcodingsolutions.minichallenges.navigation.GlobalBlackFridayDealsRoute
 import com.jvcodingsolutions.minichallenges.navigation.LongPressCompareDetailRoute
 import com.jvcodingsolutions.minichallenges.navigation.LongPressCompareListRoute
+import com.jvcodingsolutions.minichallenges.november_2025.global_black_friday_deals.GlobalBlackFridayDealsScreenRoot
 import com.jvcodingsolutions.minichallenges.november_2025.long_press_compare.LongPressCompareDetailScreenRoot
 import com.jvcodingsolutions.minichallenges.november_2025.long_press_compare.LongPressCompareScreenRoot
 import com.jvcodingsolutions.minichallenges.november_2025.long_press_compare.productsToCompare
@@ -21,11 +23,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MiniChallengesTheme {
-                val backStack = rememberNavBackStack(LongPressCompareListRoute)
+                val backStack = rememberNavBackStack(GlobalBlackFridayDealsRoute)
                 NavDisplay(
                     backStack = backStack,
                     onBack = { backStack.removeLastOrNull() },
                     entryProvider = entryProvider<NavKey> {
+                        entry<GlobalBlackFridayDealsRoute> {
+                            GlobalBlackFridayDealsScreenRoot()
+                        }
                         entry<LongPressCompareListRoute> {
                             LongPressCompareScreenRoot(
                                 navigateToCompareDetailScreen = { productAId, productBId ->
